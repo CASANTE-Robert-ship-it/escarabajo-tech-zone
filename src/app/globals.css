@@ -1118,3 +1118,95 @@ a {
     height: 240px;
   }
 }
+
+
+
+/* =========================================
+   10. PALETA UNIFICADA Y LOGO ANIMADO
+   La identidad usa los mismos tonos en ambos temas.
+========================================= */
+
+:root {
+  --primary: #00a6b8;
+  --secondary: #6254c7;
+  --accent: #e05270;
+  --brand-cyan: #00a6b8;
+  --brand-blue: #4267c8;
+  --brand-violet: #6254c7;
+}
+
+:root[data-theme="light"] {
+  --primary: #00a6b8;
+  --secondary: #6254c7;
+  --accent: #e05270;
+  --brand-cyan: #00a6b8;
+  --brand-blue: #4267c8;
+  --brand-violet: #6254c7;
+}
+
+/* El fondo y el texto se adaptan al tema; los colores de marca no cambian. */
+.brand {
+  gap: 12px;
+}
+
+.brand-name {
+  color: var(--text);
+}
+
+.brand-name strong {
+  color: var(--brand-cyan);
+}
+
+.brand-icon {
+  display: block;
+  width: 43px;
+  height: 48px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  transform-origin: center;
+  animation: scarab-color-cycle 7s ease-in-out infinite;
+}
+
+/* Ciclo suave: turquesa, azul y violeta. Sin destellos blancos ni neón excesivo. */
+@keyframes scarab-color-cycle {
+  0%, 100% {
+    filter:
+      sepia(1) saturate(5) hue-rotate(135deg)
+      brightness(0.95)
+      drop-shadow(0 0 3px rgba(0, 166, 184, 0.28));
+  }
+
+  33% {
+    filter:
+      sepia(1) saturate(4.5) hue-rotate(185deg)
+      brightness(0.95)
+      drop-shadow(0 0 3px rgba(66, 103, 200, 0.28));
+  }
+
+  66% {
+    filter:
+      sepia(1) saturate(4.5) hue-rotate(225deg)
+      brightness(0.95)
+      drop-shadow(0 0 3px rgba(98, 84, 199, 0.25));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-icon {
+    animation: none;
+    filter:
+      sepia(1) saturate(5) hue-rotate(135deg)
+      brightness(0.95);
+  }
+}
+
+@media (max-width: 760px) {
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-icon {
+    width: 35px;
+    height: 40px;
+  }
+}

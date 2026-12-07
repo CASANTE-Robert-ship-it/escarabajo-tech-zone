@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
@@ -30,16 +30,15 @@ export default function Navbar() {
   function toggleTheme() {
     const newTheme = !darkMode;
     setDarkMode(newTheme);
-
-    document.documentElement.dataset.theme =
-      newTheme ? "dark" : "light";
+    document.documentElement.dataset.theme = newTheme ? "dark" : "light";
   }
 
-  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
+  function handleSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const productsSection = document.getElementById("productos");
-    productsSection?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById("productos")?.scrollIntoView({
+      behavior: "smooth",
+    });
 
     window.dispatchEvent(
       new CustomEvent("product-search", {
@@ -55,8 +54,15 @@ export default function Navbar() {
           href="#inicio"
           className="brand"
           onClick={() => setMenuOpen(false)}
+          aria-label="Escarabajo Tech Zone - Inicio"
         >
-          <span className="brand-icon">🪲</span>
+          <img
+            src="/images/logo-escarabajo-icon.png"
+            alt=""
+            className="brand-icon"
+            width={43}
+            height={48}
+          />
 
           <span className="brand-name">
             ESCARABAJO
@@ -143,9 +149,9 @@ export default function Navbar() {
             overflowY: "auto",
             zIndex: 1000,
             padding: "20px",
-            background: "var(--card-bg, #101725)",
-            color: "var(--text-color, #ffffff)",
-            border: "1px solid #00d9ef",
+            background: "var(--surface)",
+            color: "var(--text)",
+            border: "1px solid var(--primary)",
             borderRadius: "12px",
             boxShadow: "0 12px 35px rgba(0,0,0,0.45)",
           }}
@@ -182,92 +188,83 @@ export default function Navbar() {
             </p>
           ) : (
             <>
-              <div>
-                {cart.map((item) => (
-                  <div
-                    key={item.product.id}
+              {cart.map((item) => (
+                <div
+                  key={item.product.id}
+                  style={{
+                    display: "flex",
+                    gap: "12px",
+                    alignItems: "center",
+                    padding: "12px 0",
+                    borderBottom: "1px solid rgba(128,128,128,0.25)",
+                  }}
+                >
+                  <img
+                    src={item.product.image}
+                    alt={item.product.name}
                     style={{
-                      display: "flex",
-                      gap: "12px",
-                      alignItems: "center",
-                      padding: "12px 0",
-                      borderBottom: "1px solid rgba(128,128,128,0.25)",
+                      width: "60px",
+                      height: "60px",
+                      objectFit: "cover",
+                      borderRadius: "8px",
                     }}
-                  >
-                    <img
-                      src={item.product.image}
-                      alt={item.product.name}
-                      style={{
-                        width: "65px",
-                        height: "65px",
-                        objectFit: "cover",
-                        borderRadius: "8px",
-                      }}
-                    />
+                  />
 
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <strong style={{ display: "block" }}>
-                        {item.product.name}
-                      </strong>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <strong>{item.product.name}</strong>
 
-                      <span style={{ color: "#00d9ef" }}>
-                        Bs {item.product.price.toLocaleString("es-BO")}
-                      </span>
-
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "10px",
-                          marginTop: "8px",
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() =>
-                            updateQuantity(
-                              item.product.id,
-                              item.quantity - 1
-                            )
-                          }
-                        >
-                          −
-                        </button>
-
-                        <span>{item.quantity}</span>
-
-                        <button
-                          type="button"
-                          disabled={item.quantity >= item.product.stock}
-                          onClick={() =>
-                            updateQuantity(
-                              item.product.id,
-                              item.quantity + 1
-                            )
-                          }
-                        >
-                          +
-                        </button>
-                      </div>
+                    <div style={{ color: "var(--primary)" }}>
+                      Bs {item.product.price.toLocaleString("es-BO")}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => removeFromCart(item.product.id)}
-                      aria-label={`Eliminar ${item.product.name}`}
+                    <div
                       style={{
-                        background: "transparent",
-                        border: 0,
-                        color: "#ff5364",
-                        cursor: "pointer",
-                        fontSize: "18px",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                        marginTop: "8px",
                       }}
                     >
-                      🗑
-                    </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          updateQuantity(item.product.id, item.quantity - 1)
+                        }
+                        aria-label={`Disminuir cantidad de ${item.product.name}`}
+                      >
+                        −
+                      </button>
+
+                      <span>{item.quantity}</span>
+
+                      <button
+                        type="button"
+                        disabled={item.quantity >= item.product.stock}
+                        onClick={() =>
+                          updateQuantity(item.product.id, item.quantity + 1)
+                        }
+                        aria-label={`Aumentar cantidad de ${item.product.name}`}
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
-                ))}
-              </div>
+
+                  <button
+                    type="button"
+                    onClick={() => removeFromCart(item.product.id)}
+                    aria-label={`Eliminar ${item.product.name}`}
+                    style={{
+                      background: "transparent",
+                      border: 0,
+                      color: "var(--accent)",
+                      cursor: "pointer",
+                    }}
+                  >
+                    🗑
+                  </button>
+                </div>
+              ))}
 
               <div
                 style={{
@@ -278,7 +275,7 @@ export default function Navbar() {
                 }}
               >
                 <strong>Subtotal:</strong>
-                <strong style={{ color: "#00d9ef" }}>
+                <strong style={{ color: "var(--primary)" }}>
                   Bs {subtotal.toLocaleString("es-BO")}
                 </strong>
               </div>
@@ -290,10 +287,10 @@ export default function Navbar() {
                   width: "100%",
                   marginTop: "15px",
                   padding: "11px",
-                  border: "1px solid #ff5364",
+                  border: "1px solid var(--accent)",
                   borderRadius: "7px",
                   background: "transparent",
-                  color: "#ff5364",
+                  color: "var(--accent)",
                   cursor: "pointer",
                 }}
               >
