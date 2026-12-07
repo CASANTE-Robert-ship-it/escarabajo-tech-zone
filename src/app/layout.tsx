@@ -2,6 +2,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+import { CartProvider } from "@/context/CartContext";
+
 export const metadata: Metadata = {
   title: "Escarabajo Tech Zone | Tecnología y Gaming",
   description:
@@ -15,7 +17,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="es" data-theme="dark">
-      <body>{children}</body>
+      <body>
+        <CartProvider>
+          {children}
+        </CartProvider>
+      </body>
     </html>
   );
 }
