@@ -16,14 +16,13 @@ export default function Navbar() {
     { name: "Soporte", href: "#soporte" },
   ];
 
-  const toggleTheme = () => {
+  function toggleTheme() {
     const newTheme = !darkMode;
-
     setDarkMode(newTheme);
 
     document.documentElement.dataset.theme =
       newTheme ? "dark" : "light";
-  };
+  }
 
   return (
     <header className="navbar">
@@ -54,14 +53,14 @@ export default function Navbar() {
 
           <form
             className="search-box"
-            onSubmit={(e) => e.preventDefault()}
+            onSubmit={(event) => event.preventDefault()}
           >
             <input
               type="search"
               placeholder="Buscar productos..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
               aria-label="Buscar productos"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
             />
 
             <button type="submit" aria-label="Buscar">
@@ -71,16 +70,16 @@ export default function Navbar() {
 
           <button
             className="nav-icon"
-            aria-label="Mi cuenta"
             type="button"
+            aria-label="Mi cuenta"
           >
             ♙
           </button>
 
           <button
             className="nav-icon cart-icon"
-            aria-label="Carrito"
             type="button"
+            aria-label="Carrito"
           >
             🛒
             <span className="cart-count">0</span>
@@ -88,19 +87,19 @@ export default function Navbar() {
 
           <button
             className="nav-icon"
+            type="button"
             onClick={toggleTheme}
             aria-label="Cambiar tema"
-            type="button"
           >
             {darkMode ? "☀" : "☾"}
           </button>
 
           <button
             className="menu-toggle"
+            type="button"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Abrir menú"
             aria-expanded={menuOpen}
-            type="button"
           >
             {menuOpen ? "✕" : "☰"}
           </button>

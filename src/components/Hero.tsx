@@ -4,7 +4,6 @@ export default function Hero() {
     <section className="hero" id="inicio">
 
       <div className="hero-content">
-
         <span className="hero-tag">
           TECNOLOGÍA • GAMING • INNOVACIÓN
         </span>
@@ -47,13 +46,13 @@ export default function Hero() {
             <span>Experiencias</span>
           </div>
         </div>
-
       </div>
 
       <div className="hero-image">
         <img
-          src="https://images.unsplash.com/photo-1593640408182-31c70c8268f5"
-          alt="Configuración de escritorio tecnológico"
+          src="https://images.unsplash.com/photo-1760278041741-085d84aae77b?auto=format&fit=crop&fm=jpg&q=85&w=1600"
+          alt="Configuración de escritorio tecnológico y gaming"
+          loading="eager"
         />
 
         <div className="image-glow" />

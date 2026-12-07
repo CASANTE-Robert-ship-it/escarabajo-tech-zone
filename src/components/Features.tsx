@@ -30,12 +30,10 @@ const features: Feature[] = [
 
 export default function Features() {
   return (
-    <section className="features" aria-label="Beneficios de nuestra tienda">
+    <section className="features" aria-label="Beneficios de la tienda">
       {features.map((feature) => (
         <article className="feature-card" key={feature.title}>
-          <div className="feature-icon">
-            {feature.icon}
-          </div>
+          <span className="feature-icon">{feature.icon}</span>
 
           <div className="feature-content">
             <h3>{feature.title}</h3>

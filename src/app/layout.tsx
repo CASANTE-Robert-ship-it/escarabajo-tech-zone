@@ -5,7 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Escarabajo Tech Zone | Tecnología y Gaming",
   description:
-    "Tienda de accesorios, componentes tecnológicos y animación de juegos.",
+    "Tienda de accesorios, componentes tecnológicos y gaming.",
 };
 
 export default function RootLayout({
