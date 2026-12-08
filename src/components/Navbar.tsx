@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
@@ -29,8 +30,11 @@ export default function Navbar() {
 
   function toggleTheme() {
     const newTheme = !darkMode;
+
     setDarkMode(newTheme);
-    document.documentElement.dataset.theme = newTheme ? "dark" : "light";
+
+    document.documentElement.dataset.theme =
+      newTheme ? "dark" : "light";
   }
 
   function handleSearch(event: FormEvent<HTMLFormElement>) {
@@ -164,7 +168,9 @@ export default function Navbar() {
               marginBottom: "18px",
             }}
           >
-            <h3 style={{ margin: 0 }}>Mi carrito ({cartCount})</h3>
+            <h3 style={{ margin: 0 }}>
+              Mi carrito ({cartCount})
+            </h3>
 
             <button
               type="button"
@@ -183,9 +189,26 @@ export default function Navbar() {
           </div>
 
           {cart.length === 0 ? (
-            <p style={{ textAlign: "center", padding: "25px 0" }}>
-              Tu carrito está vacío.
-            </p>
+            <div style={{ textAlign: "center", padding: "25px 0" }}>
+              <p>Tu carrito está vacío.</p>
+
+              <button
+                type="button"
+                onClick={() => setCartOpen(false)}
+                style={{
+                  marginTop: "12px",
+                  padding: "10px 18px",
+                  border: "1px solid var(--primary)",
+                  borderRadius: "7px",
+                  background: "var(--primary)",
+                  color: "#07111b",
+                  cursor: "pointer",
+                  fontWeight: 700,
+                }}
+              >
+                Seguir comprando
+              </button>
+            </div>
           ) : (
             <>
               {cart.map((item) => (
@@ -228,7 +251,10 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() =>
-                          updateQuantity(item.product.id, item.quantity - 1)
+                          updateQuantity(
+                            item.product.id,
+                            item.quantity - 1
+                          )
                         }
                         aria-label={`Disminuir cantidad de ${item.product.name}`}
                       >
@@ -239,9 +265,14 @@ export default function Navbar() {
 
                       <button
                         type="button"
-                        disabled={item.quantity >= item.product.stock}
+                        disabled={
+                          item.quantity >= item.product.stock
+                        }
                         onClick={() =>
-                          updateQuantity(item.product.id, item.quantity + 1)
+                          updateQuantity(
+                            item.product.id,
+                            item.quantity + 1
+                          )
                         }
                         aria-label={`Aumentar cantidad de ${item.product.name}`}
                       >
@@ -252,7 +283,9 @@ export default function Navbar() {
 
                   <button
                     type="button"
-                    onClick={() => removeFromCart(item.product.id)}
+                    onClick={() =>
+                      removeFromCart(item.product.id)
+                    }
                     aria-label={`Eliminar ${item.product.name}`}
                     style={{
                       background: "transparent",
@@ -275,17 +308,38 @@ export default function Navbar() {
                 }}
               >
                 <strong>Subtotal:</strong>
+
                 <strong style={{ color: "var(--primary)" }}>
                   Bs {subtotal.toLocaleString("es-BO")}
                 </strong>
               </div>
+
+              <Link
+                href="/checkout"
+                onClick={() => setCartOpen(false)}
+                style={{
+                  display: "block",
+                  width: "100%",
+                  marginTop: "18px",
+                  padding: "13px",
+                  borderRadius: "7px",
+                  background: "var(--primary)",
+                  color: "#07111b",
+                  textAlign: "center",
+                  textDecoration: "none",
+                  fontWeight: 800,
+                  fontSize: "13px",
+                }}
+              >
+                Finalizar compra →
+              </Link>
 
               <button
                 type="button"
                 onClick={clearCart}
                 style={{
                   width: "100%",
-                  marginTop: "15px",
+                  marginTop: "12px",
                   padding: "11px",
                   border: "1px solid var(--accent)",
                   borderRadius: "7px",
